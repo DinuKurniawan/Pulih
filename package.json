@@ -1,0 +1,31 @@
+{
+  "name": "pulih-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page jasa service HP 'Pulih' — HTML5, Tailwind CSS v4, Vanilla JS, GSAP, Three.js.",
+  "scripts": {
+    "build:assets": "node scripts/copy-vendor.mjs",
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "build:js": "esbuild src/hero-three.js --bundle --minify --format=iife --global-name=PulihHero --target=es2020 --outfile=assets/js/hero-three.bundle.js",
+    "build": "npm run build:assets && npm run build:css && npm run build:js",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch",
+    "dev": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "landing-page",
+    "service-hp",
+    "tailwindcss",
+    "gsap",
+    "threejs"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,723 @@
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../assets/js/main.js";
+
+/* ---------- Font variable (self-hosted, subset Latin) ---------- */
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-brand-primary: #0e9f4d;
+  --color-brand-hover: #0a7a3b;
+  --color-brand-cta: #0a7c3b;
+  --color-brand-cta-hover: #086632;
+  --color-brand-light: #e6f7ed;
+  --color-brand-accent: #16a34a;
+  --color-brand-mint: #4ade80;
+  --color-brand-dark: #0f2928;
+  --color-brand-deep: #0a1f1e;
+  --color-surface-subtle: #f3f6f5;
+  --color-surface-footer: #1f2937;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-line: #e5e7eb;
+
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(15, 41, 40, 0.04), 0 18px 40px -28px rgba(15, 41, 40, 0.22);
+  --shadow-card: 0 2px 4px rgba(15, 41, 40, 0.04), 0 28px 60px -30px rgba(15, 41, 40, 0.32);
+  --shadow-glow: 0 18px 46px -16px rgba(10, 124, 59, 0.55);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 6.25rem;
+    }
+  }
+
+  body {
+    @apply bg-white font-body text-[0.975rem] leading-[1.65] text-muted antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans text-ink;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-primary);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 3px;
+  }
+
+  .dark-section :focus-visible {
+    outline-color: var(--color-brand-mint);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  html.menu-open,
+  html.menu-open body {
+    overflow: hidden;
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .skip-link {
+    @apply fixed left-4 top-3 z-[100] -translate-y-24 rounded-full bg-white px-5 py-3 font-sans text-sm font-bold text-brand-dark shadow-card transition-transform duration-200 focus:translate-y-0;
+  }
+
+  /* Section headings & labels */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-hover;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-[2px] w-6 rounded-full bg-current;
+  }
+
+  .eyebrow-light {
+    @apply text-brand-mint;
+  }
+
+  .h2 {
+    @apply font-sans text-[1.75rem] font-bold leading-[1.2] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.5rem];
+    text-wrap: balance;
+  }
+
+  .h2-light {
+    @apply text-white;
+  }
+
+  .key {
+    @apply text-brand-primary;
+  }
+
+  .key-light {
+    @apply text-brand-mint;
+  }
+
+  .lead {
+    @apply font-body text-[0.975rem] leading-[1.75] text-muted sm:text-base;
+  }
+
+  .lead-light {
+    @apply text-white/70;
+  }
+
+  /* Buttons */
+  .btn-primary,
+  .btn-mint,
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-6 py-3.5 font-sans text-sm font-bold leading-none transition duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-brand-cta text-white shadow-glow hover:-translate-y-0.5 hover:bg-brand-cta-hover active:translate-y-0;
+  }
+
+  .btn-mint {
+    @apply bg-brand-mint text-brand-dark shadow-[0_18px_50px_-18px_rgba(74,222,128,0.65)] hover:-translate-y-0.5 hover:bg-[#6ee7a0] active:translate-y-0;
+  }
+
+  .btn-ghost-light {
+    @apply border border-white/25 bg-white/[0.04] px-5 py-3 text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/10;
+  }
+
+  .btn-sm {
+    @apply px-5 py-2.5 text-[13px];
+  }
+
+  .btn-icon {
+    @apply grid h-7 w-7 shrink-0 place-items-center rounded-full transition-transform duration-300;
+  }
+
+  .btn-sm .btn-icon {
+    @apply h-6 w-6;
+  }
+
+  .btn-primary .btn-icon {
+    @apply bg-white text-brand-cta;
+  }
+
+  .btn-mint .btn-icon {
+    @apply bg-brand-dark text-brand-mint;
+  }
+
+  .btn-primary:hover .btn-icon,
+  .btn-mint:hover .btn-icon {
+    transform: translateX(2px);
+  }
+
+  /* Header / Navbar — Dynamic Island */
+  .site-header {
+    @apply pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center;
+  }
+
+  .navbar-island {
+    @apply pointer-events-auto relative flex w-full max-w-7xl shrink-0 items-center justify-between gap-3 text-white;
+    top: 0;
+    height: 80px;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    transition:
+      top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  @media (min-width: 640px) {
+    .navbar-island {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .navbar-island {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* State scrolled: menyusut menjadi kapsul mengambang (Dynamic Island) di tengah atas */
+  .site-header.is-scrolled .navbar-island {
+    top: 1rem;
+    height: 3.5rem;
+    max-width: min(48.75rem, calc(100% - 2rem));
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border-color: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+    background-color: rgba(15, 41, 40, 0.85);
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.25),
+      0 20px 40px -24px rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+  }
+
+  @media (max-width: 1023px) {
+    .site-header.is-scrolled .navbar-island {
+      max-width: min(24rem, calc(100% - 2rem));
+    }
+  }
+
+  .nav-brand {
+    @apply flex min-w-0 shrink-0 items-center gap-2.5;
+  }
+
+  .nav-logo {
+    @apply grid shrink-0 place-items-center rounded-2xl bg-brand-primary text-white;
+    width: 2.75rem;
+    height: 2.75rem;
+    box-shadow: 0 10px 24px -10px rgba(14, 159, 77, 0.95);
+    transition:
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-logo svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    transition:
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-wordmark {
+    @apply relative flex flex-col leading-none;
+  }
+
+  .nav-wordmark-main {
+    @apply font-sans font-extrabold tracking-[-0.04em] text-white;
+    font-size: 1.35rem;
+    line-height: 1;
+    transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Tagline diposisikan absolut agar tidak menyumbang lebar saat kapsul menyusut */
+  .nav-wordmark-sub {
+    @apply absolute left-0 top-full overflow-hidden whitespace-nowrap font-sans text-[0.625rem] font-semibold uppercase leading-none tracking-[0.22em] text-white/55;
+    margin-top: 0.3rem;
+    max-height: 0.75rem;
+    opacity: 1;
+    transition:
+      max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      margin-top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  .site-header.is-scrolled .nav-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.875rem;
+  }
+
+  .site-header.is-scrolled .nav-logo svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .site-header.is-scrolled .nav-wordmark-main {
+    font-size: 1.15rem;
+  }
+
+  .site-header.is-scrolled .nav-wordmark-sub {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+  }
+
+  .nav-link {
+    @apply relative whitespace-nowrap rounded-full px-3 py-2 font-sans text-sm font-medium leading-none text-white/80 hover:bg-white/[0.06] hover:text-white;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link[aria-current="true"] {
+    color: #fff;
+    background-color: rgba(74, 222, 128, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.22);
+  }
+
+  /* Rapikan jarak antar item saat kapsul menyusut */
+  .site-header.is-scrolled .nav-link:not([aria-current="true"]) {
+    padding-inline: 0.65rem;
+  }
+
+  .nav-cta {
+    @apply inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-brand-cta pl-[1.1rem] pr-1.5 font-sans text-[13px] font-bold leading-none text-white shadow-glow transition-colors duration-300 hover:bg-brand-cta-hover;
+  }
+
+  .nav-cta .btn-icon {
+    @apply h-7 w-7 bg-white text-brand-cta;
+  }
+
+  .nav-cta:hover .btn-icon {
+    transform: translateX(2px);
+  }
+
+  .nav-cta-short {
+    display: none;
+  }
+
+  .site-header.is-scrolled .nav-cta-full {
+    display: none;
+  }
+
+  .site-header.is-scrolled .nav-cta-short {
+    display: inline;
+  }
+
+  .nav-wa-mini {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-cta font-sans text-[13px] font-bold leading-none text-white shadow-glow transition-colors duration-300 hover:bg-brand-cta-hover sm:w-auto sm:px-4;
+  }
+
+  .nav-toggle {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white hover:bg-white/10;
+    transition:
+      background-color 0.2s ease,
+      width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header.is-scrolled .nav-toggle {
+    @apply h-10 w-10;
+  }
+
+  .mobile-menu {
+    pointer-events: auto;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 80px;
+    visibility: hidden;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    background: rgba(10, 31, 30, 0.985);
+    border-top: 1px solid transparent;
+    box-shadow: 0 28px 48px -28px rgba(0, 0, 0, 0.65);
+    transition:
+      top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease,
+      visibility 0s linear 0.45s;
+  }
+
+  .site-header.is-scrolled .mobile-menu {
+    top: 72px;
+  }
+
+  .mobile-menu.is-open {
+    visibility: visible;
+    max-height: min(38rem, calc(100dvh - 5.5rem));
+    opacity: 1;
+    overflow-y: auto;
+    border-top-color: rgba(255, 255, 255, 0.08);
+    transition:
+      top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease,
+      visibility 0s linear 0s;
+  }
+
+  .mobile-link {
+    @apply flex items-center justify-between rounded-xl px-4 py-3.5 font-sans text-base font-semibold text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white;
+  }
+
+  .mobile-link[aria-current="true"] {
+    @apply bg-white/[0.06] text-brand-mint;
+  }
+
+  /* Hero */
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(7, 26, 25, 0.97) 0%,
+      rgba(7, 26, 25, 0.9) 34%,
+      rgba(7, 26, 25, 0.62) 64%,
+      rgba(7, 26, 25, 0.78) 100%
+    );
+  }
+
+  @media (max-width: 1023px) {
+    .hero-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(7, 26, 25, 0.82) 0%,
+        rgba(8, 28, 27, 0.9) 52%,
+        #0f2928 100%
+      );
+    }
+  }
+
+  .hero-photo {
+    object-position: 58% 45%;
+    filter: saturate(0.72) contrast(1.04) brightness(0.78);
+  }
+
+  .hero-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+  }
+
+  .hero-visual canvas {
+    @apply absolute inset-0 h-full w-full;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  .hero-visual.is-ready canvas {
+    opacity: 1;
+  }
+
+  .hero-fallback {
+    transition: opacity 0.7s ease;
+  }
+
+  .hero-visual.is-ready .hero-fallback {
+    opacity: 0;
+  }
+
+  .hero-estimate-card {
+    @apply border border-white/10 bg-[#0a2423]/85 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl;
+  }
+
+  /* Marquee divider */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .marquee-group {
+    @apply flex shrink-0 items-center gap-7 pr-7 font-sans text-base font-bold tracking-[-0.01em] text-ink/80 sm:gap-9 sm:pr-9 sm:text-xl;
+  }
+
+  .marquee-sep {
+    @apply inline-block text-brand-primary;
+  }
+
+  /* Cards */
+  .service-card {
+    @apply relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/80 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-card;
+  }
+
+  .service-photo {
+    @apply h-full w-full object-cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-card:hover .service-photo {
+    transform: scale(1.045);
+  }
+
+  /* Scroller horizontal kartu layanan: snap per kartu tanpa scrollbar terlihat */
+  .services-scroller {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-padding-inline: 0.25rem;
+    padding: 0.75rem 0.25rem 1.25rem;
+    margin: 0.5rem -0.25rem -1.25rem;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  .services-scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .services-scroller:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: -2px;
+    border-radius: 1rem;
+  }
+
+  /* Lebar kartu konsisten; ujung kartu berikutnya mengintip sebagai petunjuk geser */
+  .services-scroller > .service-card {
+    flex: 0 0 auto;
+    width: clamp(14rem, 74vw, 18.5rem);
+    height: auto;
+  }
+
+  @media (min-width: 640px) {
+    .services-scroller > .service-card {
+      width: 21rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .services-scroller > .service-card {
+      width: 22.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .services-scroller > .service-card {
+      width: 23.5rem;
+    }
+  }
+
+  .card-wa {
+    @apply absolute bottom-3 right-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-brand-cta text-white shadow-lg ring-4 ring-white/25 transition duration-300 hover:scale-105 hover:bg-brand-cta-hover;
+  }
+
+  .step-card {
+    @apply relative flex h-full flex-col rounded-2xl border border-line/80 bg-white p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-card;
+  }
+
+  /* Pricing */
+  .price-row {
+    @apply grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 border-t border-line/70 px-5 py-5 transition-colors duration-200 sm:grid-cols-[minmax(0,1.55fr)_auto_auto] sm:items-center sm:gap-x-8 sm:px-7;
+  }
+
+  .price-row:hover {
+    background-color: rgba(230, 247, 237, 0.6);
+  }
+
+  .price-info {
+    @apply row-span-2 sm:row-span-1;
+  }
+
+  .price-value {
+    @apply whitespace-nowrap text-right font-sans text-sm font-bold tracking-[-0.01em] text-ink sm:text-[0.95rem];
+  }
+
+  .price-time {
+    @apply whitespace-nowrap text-right font-body text-xs text-muted sm:text-sm;
+  }
+
+  /* Reviews marquee & team */
+  .review-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .review-track {
+    display: flex;
+    width: max-content;
+    animation: review-marquee 50s linear infinite;
+    will-change: transform;
+  }
+
+  /* Tiap set memuat trailing gap agar titik -50% bertemu mulus dengan kartu pertama */
+  .review-set {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .review-marquee:hover .review-track,
+  .review-marquee:focus-within .review-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes review-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .review-card {
+    @apply flex w-[300px] shrink-0 flex-col rounded-2xl border border-line/80 bg-white p-6 shadow-soft sm:w-[340px];
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .review-marquee:hover .review-card {
+    border-color: rgba(14, 159, 77, 0.3);
+    box-shadow: var(--shadow-card);
+  }
+
+  .team-card {
+    @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-cta via-[#0b6a3b] to-brand-dark p-6 text-white shadow-card sm:p-7;
+  }
+
+  /* Dark form */
+  .form-label {
+    @apply mb-2 block font-sans text-xs font-semibold tracking-wide text-white/75;
+  }
+
+  .form-input {
+    @apply w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 font-body text-[0.9375rem] text-white transition duration-200 placeholder:text-white/35 hover:border-white/25 focus:border-brand-mint focus:bg-white/[0.09] focus:outline-none focus:ring-2 focus:ring-brand-mint/25;
+  }
+
+  .form-input option {
+    color: #111827;
+    background: #ffffff;
+  }
+
+  .form-input:-webkit-autofill,
+  .form-input:-webkit-autofill:hover,
+  .form-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  /* Floating WhatsApp */
+  .wa-float {
+    position: fixed;
+    right: 1.25rem;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    z-index: 40;
+  }
+
+  .wa-float::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(14, 159, 77, 0.55);
+    animation: wa-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes wa-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    75%,
+    100% {
+      transform: scale(1.75);
+      opacity: 0;
+    }
+  }
+
+  /* Decorative dark-section grid */
+  .dark-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at 30% 20%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 30% 20%, #000 0%, transparent 72%);
+  }
+
+  /* Footer watermark */
+  .footer-watermark {
+    @apply select-none whitespace-nowrap text-center font-sans text-[24vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-brand-mint/[0.07];
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Marquee testimoni berhenti di posisi awal */
+  .review-track {
+    animation: none !important;
+    will-change: auto;
+  }
+}
